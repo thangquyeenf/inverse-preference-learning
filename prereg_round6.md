@@ -26,3 +26,10 @@ Test: one-sided Wilcoxon signed-rank, α = 0.05. Report mean Δ with t-interval,
 ## Notes
 Screening uses only uniform labels and BC; any selection effect from it favors uniform (tasks where uniform happened
 to do well), so it biases the primary test against proxy_top, not toward it.
+
+## Addendum (2026-11-09, before running): rejected tasks, exploratory
+After the primary test (confirmed, p = 1.7e-5), the same protocol is run on the three tasks rejected by screening
+(hammer, coffee-push, sweep; B 500/1000, seeds 1–6, uniform + proxy_top, plus iql_zero seeds 1–6).
+This is exploratory and not part of the primary hypothesis. Question: on tasks where uniform labels barely beat the
+BC floor (as with lever-pull), does proxy_top still help? Report pooled and per-task Δ (proxy_top − uniform) and both
+methods minus BC, two-sided Wilcoxon, no claim of confirmation.
