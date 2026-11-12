@@ -22,3 +22,12 @@ proxy_top − uniform on last-10 success, paired by (pool, seed): mean Δ with t
 per pool and pooled (12 pairs); the same on AUC; both methods minus the BC floor (iql_zero seeds 1–2 from screening,
 extended to seeds 1–6). Oracle diagnostics (max_pct and near-tie fraction under the dense reward) for each selected set.
 A positive pooled Δ is reported as "the gain carries over to a second domain"; a null or negative one as a limitation.
+
+## Addendum, 2026-11-12 ~17:00 (exploratory arm, written before any proxy_top_delta_r4 run on Robomimic)
+Interim result (dense seeds 1–4, human seeds 1–3): proxy_top − uniform −0.09 on dense (0/4 wins), ≈0 on human. The dense
+selection has the MetaWorld signature (max_pct 0.95 vs 0.66, near-tie 0.24 vs 0.50) but its segments sit late in the
+demos (45 % in the last quarter vs 26 %). Hypothesis: on the staged shaped reward, filtering by return concentrates the
+labels on the final stages and loses contrast on grasping. Added arm: proxy_top_delta_r4 on the dense pool (B = 500,
+seeds 1–6, same phase 1), 6 runs after round 10. Reported against proxy_top and uniform (paired by seed, two-sided
+Wilcoxon, last-10 and AUC) together with the same position diagnostic; exploratory only, it does not change the round-10
+decision on DAPS.
