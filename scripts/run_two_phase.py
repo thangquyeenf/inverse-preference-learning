@@ -3,8 +3,13 @@ Two-phase (one-shot) active query selection for IPL on MetaWorld.
 
 For each (task, budget, seed):
   1. Phase 1: train IPL (ensemble 5) on a uniform warm-start set of warmup_frac * budget pairs from the pool.
-  2. Selection: score the rest of the pool once with the phase 1 model and pick the remaining labels in one batch,
-     once per selection method (see research/algs/batch_selection.py).
+  2. Selection: score the rest of the pool once and pick the remaining labels in one batch, once per selection method
+     (see research/algs/batch_selection.py). Methods such as std, bald and badge score with the phase 1 model. The
+     proxy_* methods do not use it: they score with a Bradley-Terry reward ensemble trained on the warm-start labels
+     only (research/algs/proxy_reward.py). proxy_top takes the pairs whose better segment has the highest mean
+     predicted return under that ensemble. The multi-round variants (proxy_top_r4, proxy_top_delta_r4) are the
+     exception to "once" and "one batch": they pick the labels in 4 equal chunks and, before each chunk, retrain the
+     ensemble on the warm-start labels plus the labels of the chunks chosen so far and rescore the remaining pairs.
   3. Phase 2: train IPL from scratch on warm-start + selected pairs with the paper's static setup (ensemble 2).
 Phase 2 with the "uniform" method is the paper's random-query baseline, so methods differ only in which pairs they pick.
 
