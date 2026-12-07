@@ -217,6 +217,9 @@ if __name__ == "__main__":
                         help="Phase 2 also trains V, the policy and chi^2 on the unlabeled pool (writes phase2_replay/)")
     parser.add_argument("--pool-tag", type=str, default="",
                         help="Use datasets/metaworld/<task>_10000<tag>.npz, e.g. noisy labels from make_noisy_pool.py")
+    parser.add_argument("--policy-replay-weight", type=float, default=None,
+                        help="Override w_pi, the share of the actor loss on the unlabeled pool (config: 0.5). With 1.0 "
+                             "the policy never clones the labeled segments. Runs go to <method>_wpi<weight>/")
     args = parser.parse_args()
     POOL_TAG = args.pool_tag
     DOMAIN = args.domain
@@ -249,7 +252,12 @@ if __name__ == "__main__":
         (t, b, s), m = job
         data = run_dir(t, b, s) / "selection" / f"{m}.npz"
         config = train_config(t, data, s, 2, args.phase2_steps, args.eval_freq, replay_pool=args.replay_pool)
-        return train(run_dir(t, b, s) / ("phase2_replay" if args.replay_pool else "phase2") / m, config, args.device)
+        name = m
+        if args.policy_replay_weight is not None:
+            assert args.replay_pool, "--policy-replay-weight needs the unlabeled pool (--replay-pool)"
+            config["alg_kwargs"]["policy_replay_weight"] = args.policy_replay_weight
+            name = f"{m}_wpi{args.policy_replay_weight:g}"
+        return train(run_dir(t, b, s) / ("phase2_replay" if args.replay_pool else "phase2") / name, config, args.device)
 
     with ThreadPoolExecutor(max_workers=args.jobs) as pool:
         print(f"Phase 1: {len(cells)} runs", flush=True)
